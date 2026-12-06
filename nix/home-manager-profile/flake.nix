@@ -7,11 +7,16 @@
       url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    reprobuild.url = "github:metacraft-labs/reprobuild/84b459adda91535f0b89424dfc95aa34bfa67a32";
+    # Reprobuild is the revision metacraft-github-actions `pins/reprobuild.json`
+    # names, reached below with `builtins.getFlake` (pure: the reference
+    # carries `rev` and `narHash`). `nix flake update metacraft-github-actions`
+    # follows the pin.
+    metacraft-github-actions.url = "github:metacraft-labs/metacraft-github-actions/dev";
   };
 
-  outputs = { self, nixpkgs, home-manager, reprobuild }:
+  outputs = { self, nixpkgs, home-manager, metacraft-github-actions }:
     let
+      reprobuild = builtins.getFlake metacraft-github-actions.pins.reprobuild.flakeRef;
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       host = "laptop";

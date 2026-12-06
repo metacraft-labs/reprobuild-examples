@@ -1,6 +1,6 @@
 {
   "format": "repro.home.export",
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "selection": {
     "host": "laptop",
     "hostDeclared": true,
@@ -83,8 +83,8 @@
   },
   "provenance": {
     "repro": {
-      "version": "0.2.24",
-      "sourceRevision": "84b459adda91535f0b89424dfc95aa34bfa67a32"
+      "version": "0.2.38",
+      "sourceRevision": "3e219067023a25db49132c427de19227ef2be12c"
     },
     "hostSource": "flag",
     "profile": {
@@ -102,7 +102,9 @@
       "target": "x86_64-linux",
       "os": "linux",
       "cpu": "amd64",
-      "defines": [],
+      "defines": [
+        "reproEvalMode"
+      ],
       "probe": {}
     }
   }
